@@ -134,8 +134,8 @@
     const dias = json.days.map(([d, c]) => ({ d: new Date(d + 'T00:00:00Z'), c }));
     const off = dias[0].d.getUTCDay();
     maxv = Math.max(1, ...dias.map(x => x.c));
-    recorde = dias.reduce((a, b) => b.c > a.c ? b : a, dias[0]);
     celulas = dias.map((x, i) => ({ ...x, w: Math.floor((i + off) / 7), dw: (i + off) % 7 }));
+    recorde = celulas.reduce((a, b) => b.c > a.c ? b : a, celulas[0]);
     stats(dias); meses(dias); semana(dias);
     document.getElementById('upd').textContent = 'atualizado em ' + new Date(json.updated + 'T12:00:00').toLocaleDateString('pt-BR');
   }
